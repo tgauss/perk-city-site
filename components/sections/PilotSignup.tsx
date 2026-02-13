@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle, Loader2, Users, Building2, Sparkles } from "lucide-react";
+import { track } from "@vercel/analytics";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 type FormData = {
@@ -60,6 +61,14 @@ export default function PilotSignup() {
       if (!response.ok) {
         throw new Error("Failed to submit. Please try again.");
       }
+
+      // Track successful signup
+      track("pilot_signup", {
+        organization_type: formData.organizationType,
+        is_wace_member: formData.isWaceMember,
+        city: formData.city,
+        state: formData.state,
+      });
 
       setIsSubmitted(true);
       setFormData(initialFormData);

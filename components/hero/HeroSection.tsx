@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Image from "next/image";
+import { track } from "@vercel/analytics";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -26,10 +27,12 @@ const itemVariants = {
 
 export default function HeroSection() {
   const scrollToSignup = () => {
+    track("cta_click", { button: "join_pilot_hero", location: "hero" });
     document.getElementById("pilot-signup")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const scrollToDemo = () => {
+    track("cta_click", { button: "see_demo", location: "hero" });
     document.getElementById("demo-video")?.scrollIntoView({ behavior: "smooth" });
   };
 

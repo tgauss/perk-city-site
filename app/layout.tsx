@@ -15,31 +15,43 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Perk City | The Local Marketing Superpower",
+  title: "Perk City | Put Your City Promotions on Autopilot",
   description:
-    "Perk City turns local business social content into a city guide that drives foot traffic. Give your local businesses the attention they deserve.",
+    "Perk City does 95% of the daily work by turning what businesses already post into an always-up-to-date guide that answers 'What should I do?' anytime.",
   keywords: [
-    "local marketing",
+    "local discovery",
     "city guide",
     "local business",
-    "foot traffic",
-    "downtown",
+    "chamber of commerce",
+    "DMO",
+    "main street",
     "shop local",
+    "passport program",
   ],
   authors: [{ name: "Perk City Inc." }],
+  metadataBase: new URL("https://perkcity.com"),
   openGraph: {
-    title: "Perk City | The Local Marketing Superpower",
+    title: "Perk City | Put Your City Promotions on Autopilot",
     description:
-      "Turn local business social content into a city guide that drives foot traffic.",
+      "95% autopilot. Turn what businesses already post into an always-on guide for locals and visitors.",
     type: "website",
     locale: "en_US",
     siteName: "Perk City",
+    images: [
+      {
+        url: "https://res.cloudinary.com/basis/image/upload/v1771008671/Perk%20City/Perk-City-Email-Hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Perk City - Your always-on local discovery platform",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Perk City | The Local Marketing Superpower",
+    title: "Perk City | Put Your City Promotions on Autopilot",
     description:
-      "Turn local business social content into a city guide that drives foot traffic.",
+      "95% autopilot. Turn what businesses already post into an always-on guide for locals and visitors.",
+    images: ["https://res.cloudinary.com/basis/image/upload/v1771008671/Perk%20City/Perk-City-Email-Hero.jpg"],
   },
 };
 

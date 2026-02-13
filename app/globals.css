@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Custom Colors */
+  --color-primary: #0f172a;
+  --color-accent: #f97316;
+  --color-accent-glow: rgba(249, 115, 22, 0.4);
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
+/* Base Styles */
 body {
-  background: var(--background);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  scroll-behavior: smooth;
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Selection */
+::selection {
+  background-color: rgb(255 237 213);
+  color: rgb(124 45 18);
+}
+
+/* 3D Perspective */
+.perspective-container {
+  perspective: 1200px;
+}
+
+.ticker-3d {
+  transform: rotateY(-12deg) rotateX(5deg) scale(0.95);
+  transform-style: preserve-3d;
+  box-shadow: -30px 30px 80px rgba(15, 23, 42, 0.15);
+  transition: transform 0.5s ease;
+}
+
+.ticker-3d:hover {
+  transform: rotateY(-5deg) rotateX(2deg) scale(0.98);
+}
+
+/* Infinite Scroll Animation */
+@keyframes scroll-vertical {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.animate-scroll-vertical {
+  animation: scroll-vertical 60s linear infinite;
+}
+
+/* Pulse Ring Animation */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--color-accent-glow); }
+  70% { box-shadow: 0 0 0 15px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+
+.pulse-active {
+  animation: pulse-ring 2s infinite;
+}
+
+/* Float Animation */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+/* Pipeline Animations */
+@keyframes slide-process {
+  0% { transform: translateX(-50px) scale(0.8) rotate(-5deg); opacity: 0; }
+  10% { transform: translateX(0) scale(1) rotate(-2deg); opacity: 1; }
+  40% { transform: translateX(35vw) scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: translateX(45vw) scale(0.5); opacity: 0; }
+  100% { transform: translateX(45vw) scale(0); opacity: 0; }
+}
+
+@keyframes slide-output {
+  0% { transform: translateX(45vw) scale(0.5); opacity: 0; }
+  10% { transform: translateX(55vw) scale(1); opacity: 1; }
+  90% { transform: translateX(90vw) scale(1); opacity: 1; }
+  100% { transform: translateX(100vw) scale(1); opacity: 0; }
+}
+
+.raw-item {
+  position: absolute;
+  top: 50%;
+  margin-top: -40px;
+  animation: slide-process 8s linear infinite;
+}
+
+.clean-item {
+  position: absolute;
+  top: 50%;
+  margin-top: -40px;
+  animation: slide-output 8s linear infinite;
+}
+
+/* Glass Morphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark-glass {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Map Dots */
+.map-dot {
+  width: 8px;
+  height: 8px;
+  background: #f97316;
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: 0 0 10px #f97316;
+  animation: pulse-ring 3s infinite;
+}
+
+/* Chart Markers */
+.chart-marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.marker-bad {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.marker-good {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.marker-campaign {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+/* Scrollbar Hide */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dot Pattern Background */
+.dot-pattern {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Grid Pattern */
+.grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
 }

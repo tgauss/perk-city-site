@@ -34,9 +34,10 @@ Perk City landing page and pilot program signup site. It's a marketing/lead-gen 
 
 ## External Service URLs
 
-- **Webhook.site**: `https://webhook.site/perk-city-signup` (hardcoded in API route)
 - **Cloudinary video**: `https://res.cloudinary.com/basis/video/upload/v1771004369/Perk%20City/Perk_City_-_Discover_Local.mp4`
-- **Postmark API**: `https://api.postmarkapp.com/email`
+- **Postmark API**: `https://api.postmarkapp.com/email` — leads are delivered here (email to NOTIFICATION_EMAIL)
+
+Note: the old hardcoded `webhook.site` lead sink was removed (it leaked applicant PII to a public inspection tool). The form now includes a honeypot field (`website`) that the API drops silently when filled.
 
 ## Unused Components
 

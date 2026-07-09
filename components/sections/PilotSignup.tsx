@@ -16,6 +16,8 @@ type FormData = {
   state: string;
   message: string;
   isWaceMember: boolean;
+  // Honeypot — hidden from real users; bots that fill every field trip it.
+  website: string;
 };
 
 const initialFormData: FormData = {
@@ -28,6 +30,7 @@ const initialFormData: FormData = {
   state: "",
   message: "",
   isWaceMember: false,
+  website: "",
 };
 
 export default function PilotSignup() {
@@ -187,6 +190,18 @@ export default function PilotSignup() {
           <ScrollReveal delay={0.2}>
             <div className="bg-white rounded-3xl p-6 md:p-8 shadow-2xl">
               <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Honeypot: visually hidden, off-screen, not focusable/announced.
+                    Real users never see or fill it; bots that fill everything trip it. */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={formData.website}
+                  onChange={handleChange}
+                  style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+                />
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="firstName" className="block text-sm font-semibold text-slate-700 mb-1.5">

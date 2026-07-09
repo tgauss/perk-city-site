@@ -10,16 +10,36 @@ type PilotSignupData = {
   state: string;
   message: string;
   isWaceMember: boolean;
+  // Honeypot: a hidden field real users never fill. Bots that auto-fill every
+  // input will populate it; we silently drop those submissions.
+  website?: string;
 };
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: NextRequest) {
   try {
     const data: PilotSignupData = await request.json();
 
+    // Honeypot tripped → pretend success, do nothing (don't tip off the bot).
+    if (data.website && data.website.trim() !== "") {
+      return NextResponse.json(
+        { success: true, message: "Thank you for your interest! We'll be in touch soon." },
+        { status: 200 }
+      );
+    }
+
     // Validate required fields
     if (!data.firstName || !data.lastName || !data.email || !data.organization || !data.organizationType || !data.city || !data.state) {
       return NextResponse.json(
         { error: "Missing required fields" },
+        { status: 400 }
+      );
+    }
+
+    if (!EMAIL_RE.test(data.email)) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address" },
         { status: 400 }
       );
     }
@@ -39,28 +59,11 @@ export async function POST(request: NextRequest) {
     const formattedOrgType = orgTypeLabels[data.organizationType] || data.organizationType;
     const timestamp = new Date().toISOString();
 
-    // Send to webhook.site for lead storage
-    const WEBHOOK_URL = "https://webhook.site/perk-city-signup";
-
-    try {
-      await fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...data,
-          fullName,
-          formattedOrgType,
-          timestamp,
-          source: "perk-city-pilot-signup",
-        }),
-      });
-      console.log("Webhook notification sent successfully");
-    } catch (webhookError) {
-      console.error("Webhook error:", webhookError);
-      // Continue even if webhook fails
-    }
+    // Leads are delivered by Postmark email (below). The previous hardcoded
+    // webhook.site sink was removed — it shipped applicant PII (name, email,
+    // org, location) to a public request-inspection tool. If durable/queryable
+    // lead storage is wanted, add a Supabase insert here (decision D8) with the
+    // site's own service credentials — deferred to avoid a new secret.
 
     // Send email notification using Postmark
     const POSTMARK_API_KEY = process.env.POSTMARK_API_KEY;

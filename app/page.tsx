@@ -3,6 +3,7 @@ import Image from "next/image";
 import Arrow from "@/components/showcase/Arrow";
 import ContentFlow from "@/components/showcase/ContentFlow";
 import ProductTour from "@/components/showcase/ProductTour";
+import CommunityMap from "@/components/showcase/CommunityMap";
 import InquiryForm from "@/components/showcase/InquiryForm";
 const boulder = "https://www.bouldernow.com";
 export default function Home() {
@@ -28,26 +29,24 @@ export default function Home() {
         <section className="hero wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow">
-              Local discovery, presented by your community
+              The local discovery platform for your community
             </p>
             <h1 id="hero-title">
-              Make
+              Your city,
               <br />
-              <em>membership</em>
-              <br />
-              visible.
+              <em>live.</em>
             </h1>
             <p className="lede">
-              Turn what businesses already share into a living local guide.
-              Beautiful stories, useful search and reasons to get out and
-              explore.
+              A living local guide, under your own community’s brand. Perk City
+              turns what businesses already share into places, stories and plans
+              worth discovering.
             </p>
             <div className="actions">
-              <a className="button" href="#how-it-works">
-                See how it works <Arrow />
+              <a className="button" href="#community-map">
+                Explore the experience <Arrow />
               </a>
-              <a className="text-link" href={boulder}>
-                Explore Boulder Now <Arrow diagonal />
+              <a className="text-link" href="#how-it-works">
+                See how content comes to life <Arrow />
               </a>
             </div>
           </div>
@@ -55,9 +54,9 @@ export default function Home() {
             <figure className="hero-feature">
               <div className="feature-masthead">
                 <span>
-                  Boulder <em>Now</em>
+                  The <em>local edition</em>
                 </span>
-                <small>A community edition</small>
+                <small>Your brand. Your community.</small>
               </div>
               <a
                 href={`${boulder}/boulder-co`}
@@ -101,32 +100,39 @@ export default function Home() {
           </div>
         </section>
         <section
-          className="proof-strip"
-          aria-label="Boulder Now community edition"
+          id="community-map"
+          className="map-section wrap"
+          aria-labelledby="map-title"
         >
-          <div className="wrap proof-inner">
+          <div className="section-heading">
             <div>
-              <p className="eyebrow">See it in the real world</p>
-              <a className="boulder-brand" href={boulder}>
-                Boulder <em>Now</em>
-                <Arrow diagonal />
-              </a>
-            </div>
-            <div className="presented">
-              <span>Presented by</span>
-              <Image
-                src="/showcase/boulder-chamber-logo.png"
-                alt="Boulder Chamber"
-                width={183}
-                height={62}
-                unoptimized
-              />
+              <p className="eyebrow">Your members, on the map</p>
+              <h2 id="map-title">
+                A whole community.
+                <br />
+                <em>Within reach.</em>
+              </h2>
             </div>
             <p>
-              A local identity. A community’s stories.
-              <br />
-              <strong>Powered by Perk City.</strong>
+              From a neighborhood coffee shop to a trusted local expert. Give
+              people a more useful way to find their next stop.
             </p>
+          </div>
+          <CommunityMap />
+          <div className="edition-credit">
+            <p>
+              <strong>One community, in action.</strong> The examples here come
+              from <a href={boulder}>Boulder Now</a>, presented by the Boulder
+              Chamber. Your edition carries your own name, identity and
+              businesses.
+            </p>
+            <Image
+              src="/showcase/boulder-chamber-logo.png"
+              alt="Boulder Chamber"
+              width={183}
+              height={62}
+              unoptimized
+            />
           </div>
         </section>
         <section
@@ -179,8 +185,8 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              Editorial stories, smart search and a useful calendar bring your
-              community into focus.
+              Stories that invite a visit. Search that connects the dots. A
+              calendar that gets people out.
             </p>
           </div>
           <ProductTour />
@@ -403,8 +409,10 @@ export default function Home() {
                 taylor@perksocial.com <Arrow diagonal />
               </a>
               <p className="small-copy">
-                Already a Boulder member?{" "}
-                <a href={`${boulder}/members`}>Start here.</a>
+                Looking for help with an existing edition?{" "}
+                <a href="mailto:bouldernow@perksocial.com">
+                  Contact member support.
+                </a>
               </p>
             </div>
             <InquiryForm />
@@ -416,7 +424,7 @@ export default function Home() {
           perk<span>.</span>
           <small>CITY</small>
         </Link>
-        <p>Local stories. A closer community.</p>
+        <p>Your city, live.</p>
         <a href="mailto:taylor@perksocial.com">
           Get in touch <Arrow diagonal />
         </a>

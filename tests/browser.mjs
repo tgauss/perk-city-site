@@ -26,7 +26,7 @@ try {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator("h1")).toContainText("membership");
+    await expect(page.locator("h1")).toHaveText("Your city,live.");
     for (const img of await page.locator("img:visible").all()) {
       await img.scrollIntoViewIfNeeded();
       await img.evaluate((i) => i.decode().catch(() => {}));
@@ -46,15 +46,15 @@ try {
       path: fileURLToPath(new URL(`page-${width}.png`, out)),
       fullPage: true,
     });
-    await page.getByRole("tab").nth(1).click();
-    await expect(page.locator("#tour-search")).toBeVisible();
-    await page.getByRole("tab").nth(1).focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.locator("#tour-events")).toBeVisible();
-    await page.keyboard.press("Home");
-    await expect(page.locator("#tour-guide")).toBeVisible();
+    for (const id of ["tour-guide", "tour-search", "tour-events"])
+      await expect(page.locator("#" + id)).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Try the interactive map" }),
+    ).toBeEnabled();
+    await expect(page.locator(".community-map iframe")).toHaveCount(0);
     if (width === 1440 || width === 390) {
       for (const id of [
+        "community-map",
         "how-it-works",
         "experience",
         "community-photos",
@@ -101,6 +101,10 @@ try {
   await p.goto(base);
   for (const id of ["tour-guide", "tour-search", "tour-events"])
     await expect(p.locator("#" + id)).toBeVisible();
+  await expect(p.locator(".map-invitation noscript a")).toBeVisible();
+  await expect(
+    p.getByRole("button", { name: "Try the interactive map" }),
+  ).toBeDisabled();
   results.push({ noJS: "all product views visible" });
   await nojs.close();
   writeFileSync(new URL("review.json", out), JSON.stringify(results, null, 2));

@@ -29,7 +29,6 @@ try {
     p.getByRole("button", { name: "Replay animation" }),
   ).toBeVisible();
   results.push({ animation: "once, pause, resume, replay available" });
-  await p.getByRole("tab").nth(1).click();
   await p.locator("#public-search").fill("coffee");
   await context.route("https://www.bouldernow.com/boulder-co/find?*", (r) =>
     r.fulfill({
@@ -37,7 +36,7 @@ try {
       body: "<h1>Read-only navigation destination verified</h1>",
     }),
   );
-  await p.getByRole("button", { name: "Search Boulder Now" }).click();
+  await p.getByRole("button", { name: "Search the example community" }).click();
   await expect(p).toHaveURL(
     "https://www.bouldernow.com/boulder-co/find?q=coffee",
   );

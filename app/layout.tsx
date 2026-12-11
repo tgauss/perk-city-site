@@ -14,9 +14,9 @@ const body = Source_Sans_3({
   subsets: ["latin"],
   display: "swap",
 });
-const title = "Perk City | Make membership visible";
+const title = "Perk City | Your city, live.";
 const description =
-  "Turn the content businesses already share into a living local guide. Editorial stories, smart search, events and community photos, presented by your chamber or destination.";
+  "Turn the content businesses already share into a living local guide. Interactive maps, editorial stories, smart search, events and community photos, presented by your chamber or destination.";
 export const metadata: Metadata = {
   title,
   description,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         url: "/showcase/share.jpg",
         width: 1200,
         height: 630,
-        alt: "Make membership visible. Local discovery by Perk City, shown through Boulder Now.",
+        alt: "Your city, live. A living local guide for your community, powered by Perk City.",
       },
     ],
   },

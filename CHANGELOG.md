@@ -124,3 +124,10 @@ All notable changes to the Perk City landing page.
 - Comparison chart: Perk City line changed from orange to green (#22c55e) for growth symbolism
 - Form: single "name" field split into separate "first name" and "last name" fields
 - Footer description updated to match "always-on living guide" messaging
+
+## 2026-12-11 — Visual community showcase
+
+- Lead with “Your city, live.” and a community-neutral Perk City story; consolidate Boulder identity into case-study attribution.
+- Add a prominent map preview with an opt-in real interactive map, denied location access, close/focus controls and an external fallback.
+- Show guide, search and calendar product examples together; remove retired tab/proof-strip CSS.
+- Update browser coverage for map activation, search, zoom, focus restoration and no-JS fallback.

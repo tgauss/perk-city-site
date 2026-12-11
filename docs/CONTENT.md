@@ -13,6 +13,7 @@ The December 11, 2026 redesign merges the original Perk City content-transformat
 - event.webp: December 11 capture of Holiday Magic Fayre, Niwot Hall, event e6894147-0b12-44d1-bd6b-9c7ab352ddf0. Dated example; link opens current calendar.
 - social-post.webp: original public Boulder Philharmonic Instagram image, https://www.instagram.com/p/DgteYKQBFZi/ . Saved post 6cd97497-cd5e-460d-9067-bb407f96c1a4 produced event 0387b564-8347-4a27-bd96-3f122ce843cb. Winter Wind’erland, December 11, 2026 at 2:30 PM MT, Stewart Auditorium/Longmont Museum. Verified from public feed December 11; no new extraction. The simplified diagram is historical and labeled, not a currently bookable listing.
 - owner-hours.{webm,mp4,jpg,vtt}: existing eight-second member-help tutorial with a fictional demonstration business. Explicitly labeled; never imply sample analytics/customer records are real.
+- community-map.webp: December 11, 2026 capture of the actual Boulder map with the Drink category selected. The preview is dated; activating opens current data from https://www.bouldernow.com/boulder-co/map?category=drink.
 - share.jpg: rendered from this site's own hero at 1200×630.
 
 ## Updating
@@ -29,3 +30,7 @@ Refresh dated product captures when the shipped UI changes; capture actual publi
 - Members without social feeds still have business profiles; include B2B and nonprofits in examples.
 - No verified redemptions, universal loyalty/wallet, GrowthZone integration, automatic editorial cadence or guaranteed ROI is promised.
 - Keep contact paths usable and pricing as a discussion, not an invented offer.
+
+## Platform positioning
+
+Perk City is the product. “Your city, live.” is the lead line. Boulder Now appears as one attributed example edition; do not make its name the marketing site’s primary call to action or identity. The term “live” describes a living local guide, not instant or continuous social collection.

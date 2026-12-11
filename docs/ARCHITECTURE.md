@@ -1,148 +1,35 @@
 # Architecture
 
-## Overview
+## Boundaries
 
-Perk City's landing page is a single-page Next.js application designed to convert Chamber of Commerce / DMO / Main Street program leads into pilot program signups. The site emphasizes "always-on" messaging — that Perk City runs 95% on autopilot, 24/7/365.
+This is the Perk City marketing site, not the Boulder application. It is a Next.js App Router page plus one inquiry endpoint. Public product links open https://www.bouldernow.com. There is no Supabase, scraping, extraction, upload or owner mutation in this repository.
 
-## Stack Rationale
+## Components
 
-### Next.js 16 with App Router
-- **Why**: Server-side rendering for SEO, API routes for form handling, image optimization via `next/image`
-- **Config**: Turbopack for fast dev builds, port 3030 to avoid conflicts
+- `app/page.tsx`: server-rendered page and actual product links.
+- `app/layout.tsx`: canonical metadata for www.perk.city, self-hosted Instrument Serif/Source Sans 3 and existing Vercel Analytics.
+- `app/globals.css`: the DESIGN.md tokens and responsive editorial system.
+- `ContentFlow`: one sequence when visible, then stops; pause/resume/replay; static complete explanation under reduced motion or without JS. Illustration only, no provider calls.
+- `ProductTour`: keyboard tabs (arrows/Home/End) after hydration; all three panels remain available without JavaScript. A real GET search form points to Boulder Now.
+- `InquiryForm`: disabled submit before hydration, explicit POST action, no-JS email fallback. Prevents concurrent submissions, retains entries on failure, does not retry automatically.
+- `lib/inquiry.ts`: bounded/type-checked input, honeypot, fixed configured recipient, plain-text Postmark notification with validated ReplyTo. Returns success only when Postmark responds with HTTP success, ErrorCode 0 and a MessageID. Configuration/provider/network failures return 503 with email fallback. No customer PII or provider response bodies logged.
 
-### Tailwind CSS v4
-- **Why**: Utility-first CSS with new v4 CSS-based configuration (no `tailwind.config.js`)
-- **Note**: Config lives in `app/globals.css` via `@import "tailwindcss"`, not a separate config file
+## Delivery semantics
 
-### Framer Motion
-- **Why**: Scroll-triggered animations, hover effects, and page entrance animations are core to the marketing feel
-- **Pattern**: Most sections use the `ScrollReveal` wrapper component; complex animations (Pipeline, Hero) use direct Framer Motion APIs
+POST `/api/pilot-signup` retains the existing field names: firstName, lastName, email, organization, organizationType, city, state, optional message, isWaceMember and hidden website. It sends one Postmark request with a 12-second deadline. It never sends to the visitor, buys credits, or retries automatically. Provider acceptance is not a guarantee that a mailbox received the message. Ambiguous network failure is surfaced; no durable lead database exists here. A visitor manually retrying after a lost acceptance response could create a duplicate internal notification; client double-click protection is not durable email idempotency.
 
-### Chart.js + react-chartjs-2
-- **Why**: One comparison chart showing Perk City traffic vs traditional campaigns. Lightweight, no need for a heavy charting library.
+Form payloads and emails are not analytics properties. The retained `pilot_signup` event includes organization type and WACE boolean only and is emitted after acceptance; analytics errors cannot turn acceptance into an error. Pageviews use the existing Vercel Analytics integration.
 
-## Component Architecture
+## Verification
 
-```
-page.tsx (Server Component)
-├── Navbar (Client) — scroll-aware sticky nav
-├── HeroSection (Client) — animations + scroll handlers
-├── TrustedBy (Client) — scroll reveal
-├── Pipeline (Client) — complex animation state machine
-├── DemoVideo (Client) — video element + loading state
-├── HowItWorks (Client) — scroll reveal
-├── WhyNow (Client) — scroll reveal
-├── EverybodyWins (Client) — scroll reveal + hover cards
-├── ComparisonChart (Client) — Chart.js canvas
-├── CampaignLayers (Client) — scroll reveal + hover cards
-├── CityDashboard (Client) — scroll reveal + animated counters
-├── PilotSignup (Client) — form state + API call
-└── Footer (Client) — links
-```
+Unit tests inject a fake delivery function, covering success, missing config, HTTP failures, provider rejection, ambiguous network failure, honeypot and malformed input. Browser checks intercept all form POSTs, test keyboard navigation, reduced motion, no-JS fallbacks, native video playback, responsive overflow and WCAG A/AA via axe.
 
-All section components are client components (`"use client"`) because they use Framer Motion for animations. The root `page.tsx` is a Server Component that composes them.
+## Current official API references
 
-## Key Patterns
+- https://nextjs.org/docs/app/api-reference/components/image
+- https://nextjs.org/docs/app/api-reference/components/font
+- https://react.dev/reference/react/useEffect
+- https://react.dev/reference/react/useSyncExternalStore
+- https://postmarkapp.com/developer/api/email-api
 
-### ScrollReveal Wrapper
-Most sections use `<ScrollReveal>` to fade in on scroll:
-
-```tsx
-<ScrollReveal delay={0.2}>
-  <div>Content appears when scrolled into view</div>
-</ScrollReveal>
-```
-
-This uses Framer Motion's `useInView` hook internally. It's the standard way to add entrance animations.
-
-### Responsive Breakpoints
-- Mobile-first design using Tailwind's `md:` prefix (768px breakpoint)
-- Pipeline animation uses a custom `useIsMobile` hook that checks `window.innerWidth < 768`
-- Hero section uses separate `<Image>` elements with `hidden md:block` / `md:hidden` for desktop/mobile images
-
-### Analytics Event Tracking
-Import `track` from `@vercel/analytics` and call it in event handlers:
-
-```tsx
-import { track } from "@vercel/analytics";
-
-const handleClick = () => {
-  track("event_name", { property: "value" });
-};
-```
-
-Events only fire in production on Vercel. They are silently ignored in development.
-
-## API Route: `/api/pilot-signup`
-
-### Request Flow
-
-```
-Browser POST /api/pilot-signup
-  │
-  ├─→ Validate required fields (400 if missing)
-  │
-  ├─→ POST to webhook.site (fire-and-forget, catches errors)
-  │     └─ Sends: all form fields + fullName + formattedOrgType + timestamp + source
-  │
-  ├─→ POST to Postmark API (if POSTMARK_API_KEY env var set)
-  │     └─ Sends: HTML email + text fallback to NOTIFICATION_EMAIL
-  │
-  └─→ Return 200 { success: true }
-```
-
-### Webhook Payload
-The webhook at `https://webhook.site/perk-city-signup` receives:
-
-```json
-{
-  "firstName": "Jane",
-  "lastName": "Smith",
-  "fullName": "Jane Smith",
-  "email": "jane@chamber.org",
-  "organization": "Springfield Chamber",
-  "organizationType": "chamber",
-  "formattedOrgType": "Chamber of Commerce",
-  "city": "Springfield",
-  "state": "Illinois",
-  "message": "...",
-  "isWaceMember": true,
-  "timestamp": "2026-02-16T...",
-  "source": "perk-city-pilot-signup"
-}
-```
-
-This can be connected to Airtable, Zapier, or any HTTP-triggered automation.
-
-## Fonts
-
-Self-hosted via `next/font` (no external Google Fonts requests):
-- **Inter** (`--font-inter`): Body text, UI elements
-- **Space Grotesk** (`--font-space-grotesk`): Headings, display text
-
-## Static Assets
-
-All in `public/`:
-- `perk-logo-gold.svg` — Brand logo used in navbar and footer
-- `Perk-City-Hero-Desktop-Header-Image.webp` — Hero background (desktop)
-- `Perk-City-Hero-Mobile-Header-Image.webp` — Hero background (mobile)
-
-## External Services
-
-| Service | Purpose | Config |
-|---------|---------|--------|
-| Postmark | Email notifications on signup | `POSTMARK_API_KEY` env var |
-| Webhook.site | Persistent lead storage | Hardcoded URL in API route |
-| Cloudinary | Demo video hosting | Hardcoded URL in DemoVideo component |
-| Vercel Analytics | Visitor + event tracking | Auto-configured on Vercel deploy |
-
-## Unused Components
-
-These components exist but are **not rendered** on the page (they were part of earlier iterations):
-
-- `components/sections/AmplifyConnect.tsx`
-- `components/sections/CTASection.tsx`
-- `components/sections/LaunchRoadmap.tsx`
-- `components/sections/SimplicityFlow.tsx`
-
-They can be safely deleted or repurposed. They are not imported in `page.tsx`.
+No invented customer metrics or campaign-comparison chart is shipped. The legacy chart, sample dashboard and retired animation components were removed; their source remains in Git history.

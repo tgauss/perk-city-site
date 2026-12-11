@@ -1,71 +1,56 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Instrument_Serif, Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
+const display = Instrument_Serif({
+  variable: "--font-display",
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const body = Source_Sans_3({
+  variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
-
+const title = "Perk City | Make membership visible";
+const description =
+  "Turn the content businesses already share into a living local guide. Editorial stories, smart search, events and community photos, presented by your chamber or destination.";
 export const metadata: Metadata = {
-  title: "Perk City | Put Your City Promotions on Autopilot",
-  description:
-    "Perk City does 95% of the daily work by turning what businesses already post into an always-up-to-date guide that answers 'What should I do?' anytime.",
-  keywords: [
-    "local discovery",
-    "city guide",
-    "local business",
-    "chamber of commerce",
-    "DMO",
-    "main street",
-    "shop local",
-    "passport program",
-  ],
-  authors: [{ name: "Perk City Inc." }],
-  metadataBase: new URL("https://perkcity.com"),
+  title,
+  description,
+  metadataBase: new URL("https://www.perk.city"),
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Perk City | Put Your City Promotions on Autopilot",
-    description:
-      "95% autopilot. Turn what businesses already post into an always-on guide for locals and visitors.",
+    title,
+    description,
     type: "website",
     locale: "en_US",
     siteName: "Perk City",
+    url: "/",
     images: [
       {
-        url: "https://res.cloudinary.com/basis/image/upload/v1771008671/Perk%20City/Perk-City-Email-Hero.jpg",
+        url: "/showcase/share.jpg",
         width: 1200,
         height: 630,
-        alt: "Perk City - Your always-on local discovery platform",
+        alt: "Make membership visible. Local discovery by Perk City, shown through Boulder Now.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Perk City | Put Your City Promotions on Autopilot",
-    description:
-      "95% autopilot. Turn what businesses already post into an always-on guide for locals and visitors.",
-    images: ["https://res.cloudinary.com/basis/image/upload/v1771008671/Perk%20City/Perk-City-Email-Hero.jpg"],
+    title,
+    description,
+    images: ["/showcase/share.jpg"],
   },
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} antialiased bg-slate-50 text-slate-900`}
-      >
+    <html lang="en">
+      <body className={`${display.variable} ${body.variable}`}>
         {children}
         <Analytics />
       </body>

@@ -1,160 +1,48 @@
-# Setup & Deployment Guide
+# Setup and release
 
-## Prerequisites
+## Local development
 
-- Node.js 18.17+ (recommended: 20.x or 22.x)
-- npm 9+
+Use Node 24 and `npm ci`. `npm run dev` serves port 3030. No credentials are needed to render the page or run tests. The unit tests inject their own delivery function and cannot send email. The browser suite mocks every inquiry POST.
 
-## Local Development
+Optional ignored `.env.local` keys for an explicitly approved live inquiry test:
 
-### 1. Install dependencies
+- POSTMARK_API_KEY: Postmark server token.
+- NOTIFICATION_EMAIL: the monitored team inbox.
+- FROM_EMAIL: verified Postmark sender.
 
-```bash
-npm install
+Never print values or commit .env files. Without any of these keys, delivery returns 503 and the UI offers Taylor's email. There is no webhook.site fallback and submissions are never dumped into logs.
+
+## Checks
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm audit
+npm run build
+npm start
+# separate terminal; first install the browser with npx playwright install chromium
+PERK_URL=http://127.0.0.1:3030 npm run test:browser
 ```
 
-### 2. Configure environment variables
+Review screenshots at 360/390/430/768/1024/1440px. Test animation pause/resume/reduced motion, all tour tabs/keyboard, search destination, video/captions, form failure and success with mocked responses, and disabled pre-hydration submit. Do not send a real test email by accident.
 
-```bash
-cp .env.example .env.local
+## Production
+
+- GitHub: https://github.com/tgauss/perk-city-site
+- Vercel team: taylors-projects-2f99db69 (team_JKQC2rkRfGtrDEwVchc2u8vo).
+- Project: perk-city-site (prj_ObYbJO3peh6TMX7kv6iSNs1arGn3).
+- Root directory: repository root (`.`). Node 24. Next.js preset.
+- Domains: www.perk.city and perk.city.
+
+Before release, record the active deployment via `vercel inspect https://www.perk.city --scope taylors-projects-2f99db69`. Link this existing project only, never create another.
+
+Stage a tested production build without assigning domains:
+
+```sh
+vercel deploy --prod --skip-domain --yes --scope taylors-projects-2f99db69
 ```
 
-Edit `.env.local`:
+Verify the staged HTML, assets and metadata, then `vercel promote DEPLOYMENT_ID --yes --scope taylors-projects-2f99db69`. Use `vercel curl` for protected staged URLs. Record the Git SHA, new deployment and prior deployment in release evidence. Rollback: `vercel rollback PRIOR_DEPLOYMENT_ID --yes --scope taylors-projects-2f99db69`.
 
-```env
-# Required for email notifications (optional for development)
-POSTMARK_API_KEY=your-postmark-server-token
-
-# Where to send signup notifications
-NOTIFICATION_EMAIL=taylor@perksocial.com
-
-# Must be a verified Sender Signature in Postmark
-FROM_EMAIL=systems@perk.studio
-```
-
-**Without Postmark configured:** Form submissions still work — they are sent to webhook.site and logged to the console.
-
-### 3. Start the dev server
-
-```bash
-npm run dev
-```
-
-Opens at [http://localhost:3030](http://localhost:3030). Hot reloads on file changes via Turbopack.
-
-### 4. Production build test
-
-```bash
-npm run build && npm run start
-```
-
-## Deployment to Vercel
-
-### Option A: Import from GitHub (Recommended)
-
-1. Go to [vercel.com/new](https://vercel.com/new)
-2. Import the `tgauss/perk-city-site` repository
-3. Vercel auto-detects Next.js — no build settings to change
-4. Add environment variables:
-   - `POSTMARK_API_KEY`
-   - `NOTIFICATION_EMAIL`
-   - `FROM_EMAIL`
-5. Click Deploy
-
-### Option B: Vercel CLI
-
-```bash
-npm i -g vercel
-vercel
-# Follow prompts, then:
-vercel env add POSTMARK_API_KEY
-vercel env add NOTIFICATION_EMAIL
-vercel env add FROM_EMAIL
-vercel --prod
-```
-
-### After Deployment
-
-- **Analytics**: Go to your Vercel project dashboard → Analytics tab. Enable Web Analytics. Custom events (`cta_click`, `pilot_signup`) will appear automatically.
-- **Custom Domain**: Project Settings → Domains → Add `perkcity.com` or your domain
-- **Update `metadataBase`**: If using a different domain than `perkcity.com`, update the `metadataBase` URL in `app/layout.tsx`
-
-## Configuring Postmark
-
-1. Sign up at [postmarkapp.com](https://postmarkapp.com)
-2. Create a Server
-3. Copy the **Server API Token** → this is your `POSTMARK_API_KEY`
-4. Add a **Sender Signature** for your `FROM_EMAIL` address (Postmark requires email verification)
-5. The email template is inline HTML in `app/api/pilot-signup/route.ts` — edit there if you want to change the notification format
-
-## Configuring Webhook.site
-
-The webhook URL (`https://webhook.site/perk-city-signup`) is currently hardcoded in `app/api/pilot-signup/route.ts`.
-
-To change it:
-1. Open `app/api/pilot-signup/route.ts`
-2. Find `const WEBHOOK_URL = "https://webhook.site/perk-city-signup"`
-3. Replace with your webhook URL
-
-To connect to Airtable:
-- Use webhook.site's "Actions" feature to forward to an Airtable automation webhook
-- Or use Zapier/Make with a webhook trigger pointed at the same URL
-
-## Updating Content
-
-### Hero Copy
-Edit `components/hero/HeroSection.tsx`:
-- Headline text around line 92
-- Subheadline text around line 103
-- Badge text around line 83
-
-### Section Content
-Each section is a standalone component in `components/sections/`. Edit the component directly.
-
-### Pipeline Animation Data
-Edit `lib/constants.ts` to change:
-- `rawPipelineItems` — the "raw social post" cards
-- `cleanPipelineItems` — the "clean directory listing" cards
-- `feedCards` — used in the feed card component
-
-### Form Fields
-To add/remove form fields:
-1. Update the `FormData` type in `components/sections/PilotSignup.tsx`
-2. Update `initialFormData` defaults
-3. Add/remove the input JSX in the form
-4. Update `PilotSignupData` type in `app/api/pilot-signup/route.ts`
-5. Update the email template HTML/text in the same file
-
-### Images
-Replace files in `public/`:
-- `perk-logo-gold.svg` — logo (referenced in Navbar and Footer)
-- `Perk-City-Hero-Desktop-Header-Image.webp` — hero desktop
-- `Perk-City-Hero-Mobile-Header-Image.webp` — hero mobile
-
-### Demo Video
-Edit the video URL in `components/sections/DemoVideo.tsx` (the `src` attribute on the `<video>` element).
-
-## Troubleshooting
-
-### Port already in use
-The dev server runs on port 3030. If it's occupied:
-```bash
-# Find what's using port 3030
-lsof -i :3030
-# Or change the port in package.json scripts
-```
-
-### Framer Motion TypeScript errors
-If you see type errors on `ease` arrays, use named easing:
-```tsx
-// Instead of: ease: [0.25, 0.4, 0.25, 1]
-// Use:        ease: "easeOut" as const
-```
-
-### Build fails on images
-Ensure images in `public/` exist and paths match exactly (case-sensitive on Linux/Vercel).
-
-### Postmark emails not sending
-- Verify `POSTMARK_API_KEY` is set in `.env.local`
-- Verify `FROM_EMAIL` has a confirmed Sender Signature in Postmark
-- Check Postmark dashboard → Activity for delivery logs
+A Git push to the configured production branch may auto-deploy. Keep main pointing at the verified release; do not push unverified intermediate commits there. Existing Boulder Now deployments and databases are unrelated to this release.

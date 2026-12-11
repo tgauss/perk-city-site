@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { writeFileSync, mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
@@ -42,7 +43,7 @@ try {
     if (broken.length) throw Error("Broken images " + broken);
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({
-      path: new URL(`page-${width}.png`, out).pathname,
+      path: fileURLToPath(new URL(`page-${width}.png`, out)),
       fullPage: true,
     });
     await page.getByRole("tab").nth(1).click();
@@ -62,7 +63,7 @@ try {
       ]) {
         await page.locator("#" + id).scrollIntoViewIfNeeded();
         await page.screenshot({
-          path: new URL(`${id}-${width}.png`, out).pathname,
+          path: fileURLToPath(new URL(`${id}-${width}.png`, out)),
         });
       }
     }

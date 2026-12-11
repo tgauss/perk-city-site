@@ -168,7 +168,7 @@ export default function ContentFlow() {
             <span>03</span> Connect
           </p>
           <div className="event-example">
-            <p className="eyebrow">Boulder Now / Event example</p>
+            <p className="eyebrow">From a post to an event</p>
             <div className="event-date">
               <strong>11</strong>
               <span>

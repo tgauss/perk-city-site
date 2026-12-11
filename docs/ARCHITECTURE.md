@@ -10,7 +10,8 @@ This is the Perk City marketing site, not the Boulder application. It is a Next.
 - `app/layout.tsx`: canonical metadata for www.perk.city, self-hosted Instrument Serif/Source Sans 3 and existing Vercel Analytics.
 - `app/globals.css`: the DESIGN.md tokens and responsive editorial system.
 - `ContentFlow`: one sequence when visible, then stops; pause/resume/replay; static complete explanation under reduced motion or without JS. Illustration only, no provider calls.
-- `ProductTour`: keyboard tabs (arrows/Home/End) after hydration; all three panels remain available without JavaScript. A real GET search form points to Boulder Now.
+- `ProductTour`: server-rendered asymmetric product spread, with editorial, search and calendar captures visible together. A real GET search form opens the example community. No JavaScript required.
+- `CommunityMap`: a real, dated map capture is visible immediately. An explicit user action loads the actual consumer map in a cross-origin iframe. No map or roster requests occur beforehand. Camera, microphone and geolocation are denied, top-level navigation is sandboxed, and closing removes the frame and restores focus. A full-map link remains available if the external application fails. The iframe document load event is not treated as proof that its data/map tiles loaded.
 - `InquiryForm`: disabled submit before hydration, explicit POST action, no-JS email fallback. Prevents concurrent submissions, retains entries on failure, does not retry automatically.
 - `lib/inquiry.ts`: bounded/type-checked input, honeypot, fixed configured recipient, plain-text Postmark notification with validated ReplyTo. Returns success only when Postmark responds with HTTP success, ErrorCode 0 and a MessageID. Configuration/provider/network failures return 503 with email fallback. No customer PII or provider response bodies logged.
 
@@ -22,7 +23,7 @@ Form payloads and emails are not analytics properties. The retained `pilot_signu
 
 ## Verification
 
-Unit tests inject a fake delivery function, covering success, missing config, HTTP failures, provider rejection, ambiguous network failure, honeypot and malformed input. Browser checks intercept all form POSTs, test keyboard navigation, reduced motion, no-JS fallbacks, native video playback, responsive overflow and WCAG A/AA via axe.
+Unit tests inject a fake delivery function, covering success, missing config, HTTP failures, provider rejection, ambiguous network failure, honeypot and malformed input. Browser checks intercept all form POSTs, test keyboard/focus behavior, reduced motion, no-JS fallbacks, native video playback, responsive overflow and WCAG A/AA via axe.
 
 ## Current official API references
 
@@ -33,3 +34,5 @@ Unit tests inject a fake delivery function, covering success, missing config, HT
 - https://postmarkapp.com/developer/api/email-api
 
 No invented customer metrics or campaign-comparison chart is shipped. The legacy chart, sample dashboard and retired animation components were removed; their source remains in Git history.
+
+`tests/map-browser.mjs` performs an opt-in read-only check of the real external map at desktop and phone widths, blocking mutation requests and analytics. Run with `PERK_URL` and `npm run test:map`. It is separate from offline CI because it depends on the public consumer app and Mapbox.

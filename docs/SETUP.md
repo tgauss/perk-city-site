@@ -25,7 +25,7 @@ npm start
 PERK_URL=http://127.0.0.1:3030 npm run test:browser
 ```
 
-Review screenshots at 360/390/430/768/1024/1440px. Test animation pause/resume/reduced motion, all tour tabs/keyboard, search destination, video/captions, form failure and success with mocked responses, and disabled pre-hydration submit. Do not send a real test email by accident.
+Review screenshots at 360/390/430/768/1024/1440px. Test animation pause/resume/reduced motion, all visible product examples and keyboard focus, search destination, video/captions, form failure and success with mocked responses, and disabled pre-hydration submit. Run `PERK_URL=http://127.0.0.1:3030 npm run test:map` separately for the real public map: activation, search, zoom, disabled geolocation, close and focus restoration. This read-only check requires network access; other browser checks leave the external map unloaded. Do not send a real test email by accident.
 
 ## Production
 

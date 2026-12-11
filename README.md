@@ -1,6 +1,6 @@
 # Perk City
 
-The public platform showcase at **https://www.perk.city/**. A visual introduction for Chambers, destination organizations and community partners, with Boulder Now as the real community example.
+**Your city, live.** The public platform showcase at **https://www.perk.city/**. A visual introduction for Chambers, destination organizations and community partners, with Boulder Now as the real community example.
 
 This repository is the marketing site. It does not run the Boulder consumer app, owner portal, database or social extraction pipeline.
 

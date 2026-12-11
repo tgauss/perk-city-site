@@ -3,7 +3,9 @@
 ## Direction
 
 **Local Editorial Showcase**: a restrained, visual introduction to local discovery for Chamber leaders and business owners.
-Signature element: a real social post paired with its structured event, surrounded by readable excerpts of the actual product.
+Signature elements: a working community map near the top and a real social post paired with its structured event, surrounded by readable excerpts of the actual product.
+
+Primary positioning: **Perk City — Your city, live.** The platform serves chambers, destinations and communities anywhere. Boulder is a clearly attributed example, not the marketing site's primary identity. Use community-wide language in headings and calls to action; retain real business names and capture attribution as evidence.
 
 This document adopts the approved Boulder Discover editorial system for the Perk City marketing site. The user explicitly authorized a complete overhaul of perk.city combining the visual editorial design with the older animated content-transformation story. Consumer and owner applications remain separate and are linked, not modified.
 
@@ -49,6 +51,8 @@ One meaningful animated sequence: social post → organized facts → discovery.
 - Product tour with keyboard-operable controls and all content available without JavaScript.
 - Real search form navigates to the existing public search route; never a pretend search box.
 - Actual component screenshots link to their real destinations and show a capture date. Avoid tiny, unreadable UI overviews.
+- A large real map capture is immediately visible, with explicit activation for the live map. Loading the third-party application is optional. Keep an external map link and a close control outside the frame; deny geolocation, camera and microphone. No location prompts or scroll trapping while reading the page.
+- Show editorial, search and calendar examples together in an asymmetric visual spread rather than concealing two of them behind tabs.
 - Owner tutorial uses the existing captioned video and explicitly fictional demonstration data; no invented customer activity or fake metrics.
 - Native details/summary FAQs. A concrete email-based walkthrough CTA.
 
@@ -70,3 +74,4 @@ Authentic captures may contain the shipped application's typography and card geo
 - 2026-12-11: Documented the existing Discover palette/type system. User requested frontend-design plus /noslop, no emojis, a sophisticated presentation and visual examples of product components. Locked aligned layouts, functional SVG controls, readable close-ups, captioned owner walkthroughs and less copy for this revision.
 
 - 2026-12-11: Taylor approved merging the two sites into a full perk.city overhaul and deployment. Preserve real examples and lead collection, replace synthetic statistics and obsolete claims, and keep the animated explanation restrained and accessible.
+- 2026-12-11: Taylor requested a much more visual presentation including the interactive map, less Boulder-specific positioning, and the lead line “Your city, live.” Put the map before the explanatory sequence and show more product imagery at once.

@@ -21,14 +21,15 @@ try {
   const paused = await p.locator("#pipeline").getAttribute("data-step");
   await p.waitForTimeout(2600);
   await expect(p.locator("#pipeline")).toHaveAttribute("data-step", paused);
-  await p.getByRole("button", { name: "Continue animation" }).click();
-  await expect(p.locator("#pipeline")).toHaveAttribute("data-step", "3", {
-    timeout: 10000,
+  await p.getByRole("button", { name: "Play animation" }).click();
+  await expect(p.locator("#pipeline")).toHaveAttribute("data-example", "1", {
+    timeout: 20000,
   });
-  await expect(
-    p.getByRole("button", { name: "Replay animation" }),
-  ).toBeVisible();
-  results.push({ animation: "once, pause, resume, replay available" });
+  await p.getByRole("button", { name: "Shreddy’s Tacos" }).click();
+  await expect(p.locator("#pipeline")).toHaveAttribute("data-playing", "false");
+  await expect(p.locator("#pipeline")).toHaveAttribute("data-step", "3");
+  await expect(p.locator("#pipeline")).toContainText("Cowgirl Karaoke");
+  results.push({ animation: "rotates examples; pause, resume, pick one" });
   await p.locator("#public-search").fill("coffee");
   await context.route("https://www.bouldernow.com/boulder-co/find?*", (r) =>
     r.fulfill({

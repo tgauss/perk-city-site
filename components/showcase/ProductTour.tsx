@@ -1,129 +1,107 @@
-import Image from "next/image";
 import Arrow from "./Arrow";
+import Icon, { type IconName } from "./Icon";
+import Phone from "./Phone";
 
-/** All three product views are visible, including without JavaScript. */
+const b = "https://www.bouldernow.com/boulder-co";
+const stops = [
+  {
+    id: "tour-map",
+    icon: "map" as IconName,
+    name: "The map",
+    title: "Start with a place.",
+    src: "/showcase/phone-map.webp",
+    alt: "Actual Boulder Now map on a phone: clustered pins and a Chamber member spotlight",
+    href: `${b}/map?category=drink`,
+    cta: "Explore the map",
+  },
+  {
+    id: "tour-search",
+    icon: "search" as IconName,
+    name: "Smart search",
+    title: "Find your kind of local.",
+    src: "/showcase/phone-find.webp",
+    alt: "Actual Boulder Now search for coffee, with businesses, events and guides in the results",
+    href: `${b}/find?q=coffee`,
+    cta: "See the results",
+  },
+  {
+    id: "tour-events",
+    icon: "events" as IconName,
+    name: "What’s happening",
+    title: "Something to look forward to.",
+    src: "/showcase/phone-events.webp",
+    alt: "Actual Boulder Now calendar on December 11, 2026",
+    href: `${b}/events`,
+    cta: "Explore events",
+  },
+  {
+    id: "tour-guide",
+    icon: "guide" as IconName,
+    name: "The local guide",
+    title: "A reason to take the long way home.",
+    src: "/showcase/phone-guide.webp",
+    alt: "Coffee at Rosetta Hall: an actual Boulder Now editorial guide",
+    href: `${b}/guide/a94c9847-98b2-470e-a00f-deb04f27c134`,
+    cta: "Read the guide",
+  },
+  {
+    id: "tour-business",
+    icon: "profile" as IconName,
+    name: "The business page",
+    title: "A place of their own.",
+    src: "/showcase/phone-business.webp",
+    alt: "OZO Coffee East Pearl: an actual Boulder Now business page",
+    href: `${b}/business/acf04a99-a7c6-47de-83f8-d5cabb1f79fd`,
+    cta: "See a profile",
+  },
+];
+
+/** Every product view is visible, including without JavaScript. */
 export default function ProductTour() {
   return (
-    <div className="product-spread">
-      <article className="spread-guide" id="tour-guide">
-        <div className="spread-label">
-          <span>01 / The local guide</span>
-          <span>Stories worth a visit</span>
-        </div>
-        <a
-          className="spread-image"
-          href="https://www.bouldernow.com/boulder-co/guide/a94c9847-98b2-470e-a00f-deb04f27c134"
-          aria-label="Read the Coffee at Rosetta Hall guide"
-        >
-          <Image
-            src="/showcase/guide.webp"
-            width={710}
-            height={732}
-            alt="Coffee at Rosetta Hall: an actual editorial guide featuring local Chamber members"
-            unoptimized
-          />
-        </a>
-        <div className="spread-caption">
-          <h3>
-            Give people a reason
-            <br />
-            <em>to take the long way home.</em>
-          </h3>
-          <a
-            className="text-link"
-            href="https://www.bouldernow.com/boulder-co/guide/a94c9847-98b2-470e-a00f-deb04f27c134"
-          >
-            Read the guide <Arrow diagonal />
-          </a>
-        </div>
-      </article>
-      <div className="spread-side">
-        <article className="spread-search" id="tour-search">
-          <div className="spread-label">
-            <span>02 / Smart search</span>
-            <span>Relevant members first</span>
-          </div>
-          <div className="search-example">
-            <a
-              href="https://www.bouldernow.com/boulder-co/business/acf04a99-a7c6-47de-83f8-d5cabb1f79fd"
-              aria-label="Explore the OZO Coffee business profile"
-            >
-              <Image
-                src="/showcase/business.webp"
-                width={710}
-                height={722}
-                alt="OZO Coffee East Pearl: a real business result with its Chamber membership"
-                unoptimized
-              />
-            </a>
-            <div>
-              <h3>
-                Find your
-                <br />
-                <em>kind of local.</em>
-              </h3>
-              <p>Businesses, events, offers and guides in one search.</p>
-            </div>
-          </div>
-          <form
-            className="real-search"
-            action="https://www.bouldernow.com/boulder-co/find"
-            method="get"
-          >
-            <label htmlFor="public-search">
-              Try it in our example community
-            </label>
-            <div>
-              <input
-                id="public-search"
-                name="q"
-                placeholder="Coffee, yoga, live music…"
-                required
-                maxLength={120}
-              />
-              <button type="submit" aria-label="Search the example community">
-                <Arrow />
-              </button>
-            </div>
-          </form>
-        </article>
-        <article className="spread-events" id="tour-events">
-          <div className="spread-label">
-            <span>03 / What’s happening</span>
-            <span>Make a plan</span>
-          </div>
-          <div className="calendar-example">
-            <a
-              href="https://www.bouldernow.com/boulder-co/events"
-              aria-label="Explore the current community calendar"
-            >
-              <Image
-                src="/showcase/event.webp"
-                width={768}
-                height={816}
-                alt="A December 2026 calendar example: Holiday Magic Fayre at Niwot Hall"
-                unoptimized
-              />
-            </a>
-            <div>
-              <h3>
-                Something
-                <br />
-                <em>to look forward to.</em>
-              </h3>
-              <a
-                className="text-link"
-                href="https://www.bouldernow.com/boulder-co/events"
-              >
-                Explore events <Arrow diagonal />
+    <div className="tour">
+      <ol className="tour-rail">
+        {stops.map((s) => (
+          <li key={s.id} id={s.id}>
+            <Phone
+              src={s.src}
+              alt={s.alt}
+              href={s.href}
+              label={`${s.cta}: ${s.name}`}
+            />
+            <div className="tour-cap">
+              <p className="tour-name">
+                <Icon name={s.icon} badge />
+                {s.name}
+              </p>
+              <h3>{s.title}</h3>
+              <a className="text-link" href={s.href}>
+                {s.cta} <Arrow diagonal />
               </a>
             </div>
+          </li>
+        ))}
+      </ol>
+      <div className="tour-foot">
+        <form className="real-search" action={`${b}/find`} method="get">
+          <label htmlFor="public-search">Try it in our example community</label>
+          <div>
+            <input
+              id="public-search"
+              name="q"
+              placeholder="Coffee, yoga, live music…"
+              required
+              maxLength={120}
+            />
+            <button type="submit" aria-label="Search the example community">
+              <Arrow />
+            </button>
           </div>
-        </article>
+        </form>
+        <p className="spread-attribution">
+          Real Boulder Now screens, captured December 11, 2026.
+        </p>
       </div>
-      <p className="spread-attribution">
-        Actual product examples · December 2026. Links open the community guide.
-      </p>
     </div>
   );
 }

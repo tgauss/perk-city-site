@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Source_Sans_3 } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
-const display = Instrument_Serif({
+const display = Bricolage_Grotesque({
   variable: "--font-display",
-  weight: "400",
-  style: ["normal", "italic"],
+  axes: ["opsz", "wdth"],
   subsets: ["latin"],
   display: "swap",
 });
-const body = Source_Sans_3({
+const body = Instrument_Sans({
   variable: "--font-body",
+  style: ["normal", "italic"],
+  axes: ["wdth"],
   subsets: ["latin"],
   display: "swap",
 });
 const title = "Perk City | Your city, live.";
 const description =
-  "Turn the content businesses already share into a living local guide. Interactive maps, editorial stories, smart search, events and community photos, presented by your chamber or destination.";
+  "A local guide that updates itself from what businesses already share. Maps, stories, search, events and deals, with no extra work for your chamber, city or business owners.";
 export const metadata: Metadata = {
   title,
   description,
@@ -49,8 +50,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body>
         {children}
         <Analytics />
       </body>

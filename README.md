@@ -6,7 +6,7 @@ This repository is the marketing site. It does not run the Boulder consumer app,
 
 ## Start here
 
-- [DESIGN.md](DESIGN.md): approved editorial system and content boundaries.
+- [DESIGN.md](DESIGN.md): approved design system and content boundaries.
 - [Architecture](docs/ARCHITECTURE.md): components, interactions and inquiry delivery.
 - [Setup and release](docs/SETUP.md): local commands, verification and production project.
 - [Content and asset provenance](docs/CONTENT.md): where examples came from and how to update them.
@@ -33,6 +33,6 @@ Tests use synthetic lead data and intercept form delivery. Never send real test 
 
 ## What ships
 
-Server-rendered editorial page, a bounded animated explanation, accessible product tour, captioned owner tutorial, Qrati integration overview and a walkthrough request form. Only three interactive components need client JavaScript. No animation/chart library or live product API is needed for the page.
+Server-rendered page, a bounded animated explanation, accessible product tour, captioned owner tutorial, Qrati integration overview and a walkthrough request form. Only three interactive components need client JavaScript. No animation/chart library or live product API is needed for the page.
 
 The walkthrough request uses the existing `/api/pilot-signup` endpoint and Postmark configuration. Success is shown only after provider acceptance. If delivery fails, the visitor keeps their entries and sees a direct email fallback. This is not a durable CRM or a guarantee of inbox delivery.

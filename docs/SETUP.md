@@ -10,6 +10,8 @@ Optional ignored `.env.local` keys for an explicitly approved live inquiry test:
 - NOTIFICATION_EMAIL: the monitored team inbox.
 - FROM_EMAIL: verified Postmark sender.
 
+- NEXT_PUBLIC_MAPBOX_TOKEN: a public Mapbox token (pk.*) for the simulated live map. It ships to the browser by design, so restrict it to the perk.city URLs in the Mapbox account. Without it the section shows the activity feed with no map. Set it in Vercel for production. The map loads only when the section scrolls into view; each load counts against the Mapbox plan.
+
 Never print values or commit .env files. Without any of these keys, delivery returns 503 and the UI offers Taylor's email. There is no webhook.site fallback and submissions are never dumped into logs.
 
 ## Checks

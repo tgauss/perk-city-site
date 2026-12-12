@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-11 (redesign: Lights on)
+
+- New visual identity built from the Perk logo: night navy and gold, Bricolage Grotesque display with Instrument Sans text. The official gold logo replaces the typeset wordmark.
+- Simplified: one line of copy per section, centred headings, a custom icon set, and a hero of headline plus one phone.
+- The post-to-event sequence rotates four real posts from different businesses, with a tab for each.
+- A live map section flying a real night map of Vancouver, Washington, with a simulated activity feed, refreshed from the earlier Mission Control demo. Needs NEXT_PUBLIC_MAPBOX_TOKEN.
+- Messaging now leads with automatic, no-extra-work upkeep ("Set it once. It runs itself."); campaigns are an optional level-up.
+- Deals drafted from social posts are now part of the story: a real gift-card sale post in the rotating sequence, shown as a coupon, plus a Deals entry in the icon row.
+- Three audience sections in a row: why locals, chambers and owners love it, each with three icon points.
+- Three generated, labelled street-scene illustrations for the locals, chambers and owners sections.
+- Hero: illustrated main street that lights up once, a phone holding the real Boulder Now front page and three real listings.
+- Product tour is now five actual phone screens (map, search, calendar, guide, business page) captured from the live edition.
+- New "Campaigns end. The guide stays on." section with a labelled schematic; post-to-event sequence highlights the phrases it reads and dims stages not yet reached.
+- Structure, inquiry flow, accessibility behaviour and content boundaries unchanged.
+
 ## 2026-12-11
 
 - Rebuilt perk.city with the Local Editorial Showcase direction: real Boulder imagery, readable product examples, official Chamber/Qrati marks and an owner walkthrough.

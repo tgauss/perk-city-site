@@ -7,10 +7,11 @@ This is the Perk City marketing site, not the Boulder application. It is a Next.
 ## Components
 
 - `app/page.tsx`: server-rendered page and actual product links.
-- `app/layout.tsx`: canonical metadata for www.perk.city, self-hosted Instrument Serif/Source Sans 3 and existing Vercel Analytics.
-- `app/globals.css`: the DESIGN.md tokens and responsive editorial system.
+- `app/layout.tsx`: canonical metadata for www.perk.city, self-hosted Bricolage Grotesque/Instrument Sans and existing Vercel Analytics.
+- `app/globals.css`: the DESIGN.md tokens and responsive night-and-gold system.
 - `ContentFlow`: one sequence when visible, then stops; pause/resume/replay; static complete explanation under reduced motion or without JS. Illustration only, no provider calls.
-- `ProductTour`: server-rendered asymmetric product spread, with editorial, search and calendar captures visible together. A real GET search form opens the example community. No JavaScript required.
+- `ProductTour`: server-rendered rail of five real phone captures (map, search, calendar, guide, business page). A real GET search form opens the example community. No JavaScript required.
+- `Phone`: the device frame for dated captures. `LiveMap`: client-side Mapbox map (lazy-loaded, needs NEXT_PUBLIC_MAPBOX_TOKEN) with a simulated activity feed. `Icon`: the site's own icon set.
 - `CommunityMap`: a real, dated map capture is visible immediately. An explicit user action loads the actual consumer map in a cross-origin iframe. No map or roster requests occur beforehand. Camera, microphone and geolocation are denied, top-level navigation is sandboxed, and closing removes the frame and restores focus. A full-map link remains available if the external application fails. The iframe document load event is not treated as proof that its data/map tiles loaded.
 - `InquiryForm`: disabled submit before hydration, explicit POST action, no-JS email fallback. Prevents concurrent submissions, retains entries on failure, does not retry automatically.
 - `lib/inquiry.ts`: bounded/type-checked input, honeypot, fixed configured recipient, plain-text Postmark notification with validated ReplyTo. Returns success only when Postmark responds with HTTP success, ErrorCode 0 and a MessageID. Configuration/provider/network failures return 503 with email fallback. No customer PII or provider response bodies logged.

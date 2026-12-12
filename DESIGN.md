@@ -1,77 +1,83 @@
-# Design system — Perk City editorial presentation
+# Design system — Perk City "Lights on"
 
 ## Direction
 
-**Local Editorial Showcase**: a restrained, visual introduction to local discovery for Chamber leaders and business owners.
-Signature elements: a working community map near the top and a real social post paired with its structured event, surrounded by readable excerpts of the actual product.
+**Lights on**: a main street at dusk coming alive. Night navy, the Perk logo's own gold, and real product screens in device frames. The marketing site is Perk City's brand; the editions it powers (Boulder Now is the example) appear inside it as the product being shown, not as the site's own skin.
 
-Primary positioning: **Perk City — Your city, live.** The platform serves chambers, destinations and communities anywhere. Boulder is a clearly attributed example, not the marketing site's primary identity. Use community-wide language in headings and calls to action; retain real business names and capture attribution as evidence.
+Primary positioning: **Perk City — Your city, live.** The platform serves chambers, destinations and communities anywhere. Boulder is a clearly attributed example.
 
-This document adopts the approved Boulder Discover editorial system for the Perk City marketing site. The user explicitly authorized a complete overhaul of perk.city combining the visual editorial design with the older animated content-transformation story. Consumer and owner applications remain separate and are linked, not modified.
+Signature elements: the dusk main-street hero image with three people; the real night map that flies between real places; a five-phone tour of actual screens; the working community map; the rotating real post-to-event sequence.
+
+The story, in order: your city live (hero) → the whole community on a map → what businesses already post becomes the guide → it stays on between campaigns → what people actually see → who it serves (members, locals, owners) → practical details → walkthrough.
 
 ## Typography
 
-- Display: Instrument Serif, regular and italic. Use scale and spacing for hierarchy; do not italicize every heading.
-- Body: Source Sans 3, 400/500/600/700, 18px with 1.55 line height; mobile 17px.
-- Meta: Source Sans 3, 12px, weight 600, modest tracking. No monospace or pulsing status labels.
-- Existing type scale: 12 /14 /16 /18 /24 /32 /40 /48 /76 /122px. Responsive headline floor 72px; headings fit at 360px without horizontal scrolling.
+- Display: **Bricolage Grotesque** variable (weight 200–800, width 75–100, optical size). Headings 800 at width 92%, tracking -0.015em. Emphasis in headings is by colour, never italic (the face has none). Also used for buttons, the icon row and short heading-like lines.
+- Text and UI: **Instrument Sans**, 18px/1.55 (17px on phones). Ledes 21px. Labels, forms and captions too.
+- Labels: Instrument Sans 600–700, 11–13px, uppercase, 0.14–0.16em tracking. No monospace.
+- Do not use Inter, Roboto, Archivo, Source Serif/Sans, Instrument Serif, Fraunces, Space Grotesk, Anybody or Brygada 1918 (the last two were tried and rejected).
+- Emphasis inside headings is a colour change (`h2 em`), not a serif italic. Do not reintroduce an italic-serif accent word.
+- Headings must fit at 360px without horizontal scrolling.
 
 ## Colour tokens
 
-| Token     | Value   | Use                                    |
-| --------- | ------- | -------------------------------------- |
-| --paper   | #f6f3eb | Background                             |
-| --white   | #fffdf8 | Product-example surfaces               |
-| --ink     | #183a32 | Primary text and dark sections         |
-| --muted   | #58675e | Secondary text on light surfaces only  |
-| --wine    | #941f38 | Chamber burgundy, actions and emphasis |
-| --line    | #d6d9ca | Hairlines                              |
-| --soft    | #e6e9de | Existing sage supporting surface       |
-| --warm    | #e9dfca | Existing warm supporting surface       |
-| --on-dark | #f6f3eb | Text on dark sections                  |
-| --focus   | #b56720 | Existing keyboard focus outline        |
+| Token           | Value   | Use                                                 |
+| --------------- | ------- | --------------------------------------------------- |
+| --night         | #0b1424 | Dark sections, text on light, device bezels         |
+| --night-2       | #0e1930 | Second dark surface (always-on, footer, hero note)  |
+| --gold          | #bba16b | The logo gold: rules, the members panel, underlines |
+| --gold-hi       | #ecd08a | Lit windows, emphasis and actions on dark           |
+| --brass         | #775d1f | Gold-family text and emphasis on light surfaces     |
+| --paper         | #eef0f1 | Light page background (the map's own pale grey)     |
+| --white         | #ffffff | Cards, forms, product surfaces                      |
+| --muted         | #485264 | Secondary text on light                             |
+| --on-dark       | #f4f1e8 | Text on dark                                        |
+| --on-dark-muted | #b9c1ce | Secondary text on dark                              |
+| --line          | #d3d8de | Hairlines on light                                  |
+| --focus         | #b56720 | Keyboard focus outline (night on the gold panel)    |
 
-Dark mode: not supported. Maintain contrast on every surface.
+`--accent`, `--btn-bg`, `--btn-fg` and `--btn-hover` are set per surface so headings and buttons invert correctly on dark sections. Gold is never body text on a light surface; use brass. Dark mode: not separately supported.
 
 ## Shape and space
 
-- Square surfaces and buttons. No default rounded pills or glass panels.
-- Spacing scale: 4 /8 /12 /16 /24 /32 /40 /48 /64 /80 /112px for new component work. Existing page spacing is preserved unless a section is redesigned.
-- Grid: 1320px max, desktop 44px gutters, mobile 24px. Asymmetric compositions with a dominant visual and a smaller explanatory column.
-- Hairline borders. No blanket shadows, floating animation or tilted scrapbook frames.
-- Product excerpts should be large enough to read at phone width. Whole-page screenshots can establish context; close-ups explain the value.
+- Buttons and the search field are capsules. Nothing else is: labels and states are carried by type, a hairline or a rule.
+- Numbered gold circles (`.pin`) are the page's numbering device, taken from the product's own map cluster pins.
+- Surfaces: 12–20px radii on cards, frames and forms. Shadows only where something sits above something else (phones, the map frame).
+- Grid: 1320px max, 44px gutters desktop, 24px phone. Section rhythm alternates night and light; one gold block (members).
+- Product screens are real captures in a plain dark device frame (`Phone.tsx`). Never draw a fake interface inside a frame.
 
 ## Motion
 
-One meaningful animated sequence: social post → organized facts → discovery. It runs once when visible, has pause/replay controls, and a complete static view for reduced motion or no JavaScript. No pulsing, bouncing or repeated scroll fade-ups. Native owner video controls; preload none, no autoplay. Discrete hover/focus transitions only.
+- Hero: still image, no load animation.
+- The post-to-event sequence runs once when visible, with pause/replay, dimming stages not yet reached. Complete static view for reduced motion or no JavaScript.
+- Hover lifts on cards and phones. No pulsing or scroll-triggered fade-ups, and no looping except the post-to-event rotation, which has a pause control. Native video controls; no autoplay.
 
 ## Components
 
-- Functional SVG arrows, search and video controls; no Unicode pictographs or emojis. Icons are wayfinding, never feature illustrations.
-- Product tour with keyboard-operable controls and all content available without JavaScript.
-- Real search form navigates to the existing public search route; never a pretend search box.
-- Actual component screenshots link to their real destinations and show a capture date. Avoid tiny, unreadable UI overviews.
-- A large real map capture is immediately visible, with explicit activation for the live map. Loading the third-party application is optional. Keep an external map link and a close control outside the frame; deny geolocation, camera and microphone. No location prompts or scroll trapping while reading the page.
-- Show editorial, search and calendar examples together in an asymmetric visual spread rather than concealing two of them behind tabs.
-- Owner tutorial uses the existing captioned video and explicitly fictional demonstration data; no invented customer activity or fake metrics.
+- Hero image: a generated illustration, labelled "Illustrative image". It fades into the navy with a mask on the image itself.
+- `Phone`: device frame around a dated capture, linked to the live page it shows.
+- The live map in "Campaigns end. The guide stays on." flies a real night map of Vancouver, Washington between real places. The visitor activity is simulated and says so, on the map and beneath it. No counters, points or check-ins.
+- Real search form navigates to the public search route. Real map capture with explicit activation for the live map; keep the external link and close control outside the frame; deny geolocation, camera and microphone.
+- Owner tutorial uses the captioned video and explicitly fictional demonstration data.
 - Native details/summary FAQs. A concrete email-based walkthrough CTA.
 
 ## Do not
 
-- No emojis in text, controls, examples or headings. Inspect raster/video examples for visible emojis too.
-- No pills with a status dot, decorative icon grids, gradients, fake stats, or unearned commercial promises.
-- No mock controls that imply a working feature. Label simplified examples and historical content.
-- No three identical feature cards, nested cards, or colored left borders on cards.
-- No new font or accent outside this established system.
-- No repeated three-fragment slogans. Cut explanatory copy where a product excerpt communicates it.
-
-## Existing-product capture boundary
-
-Authentic captures may contain the shipped application's typography and card geometry. They are evidence, not new marketing component styles. Prefer clean snippets; do not restyle captured product controls and call them shipped. Do not import status pills, emoji or customer data into new examples. Any synthetic owner record stays visibly labeled.
+- No emojis in text, controls or examples. Crop captures so none are visible.
+- No rounded chip with a dot and uppercase label, decorative icon grids, glass panels, neon gradients, fake stats or unearned promises.
+- No dark gradient scrims over photography; put captions beside or below images.
+- No mock controls that imply a working feature. Label illustrations, simplified examples and dated content.
+- No three identical feature cards or nested cards.
+- Do not restyle captured product controls and call them shipped.
 
 ## Changelog
 
-- 2026-12-11: Documented the existing Discover palette/type system. User requested frontend-design plus /noslop, no emojis, a sophisticated presentation and visual examples of product components. Locked aligned layouts, functional SVG controls, readable close-ups, captioned owner walkthroughs and less copy for this revision.
-
-- 2026-12-11: Taylor approved merging the two sites into a full perk.city overhaul and deployment. Preserve real examples and lead collection, replace synthetic statistics and obsolete claims, and keep the animated explanation restrained and accessible.
-- 2026-12-11: Taylor requested a much more visual presentation including the interactive map, less Boulder-specific positioning, and the lead line “Your city, live.” Put the map before the explanatory sequence and show more product imagery at once.
+- 2026-12-11 (fonts, again): Taylor did not like Anybody + Brygada 1918 and chose Bricolage Grotesque + Instrument Sans from a four-way specimen (over Mona Sans, Funnel and Host Grotesk). The site is now all sans.
+- 2026-12-11 (hero): Taylor asked for the earlier hero image of three people on a main street. It replaces the phone and the drawn street in the hero, fading into the navy on its left edge (a mask on the image, not a scrim over it). Messaging now leads with automatic upkeep: "Set it once. It runs itself."; campaigns are an optional level-up.
+- 2026-12-11 (real map): Taylor rejected the drawn map: flying around a real city is what made the original feel legitimate. The live map now uses Mapbox (Standard style, night) over Vancouver, Washington (Taylor asked for a city other than Boulder) with real places; only the visitor activity is simulated.
+- 2026-12-11 (live map): Taylor asked for the old Mission Control demo (live.perk.city) on the homepage, refreshed to match. Added a drawn night map with a camera tour, gold pulses and an activity feed, replacing the fifty-two-week strip. Approved as a labelled simulation; it loops while in view and has a pause control.
+- 2026-12-11 (rotation): Taylor asked for the post-to-event sequence to rotate several real examples. It now cycles four real posts while playing, with a pause control and a named tab per business. This is the one approved looping animation; it stops under reduced motion.
+- 2026-12-11 (simplify): Taylor asked for less text, more icons and Apple-like simplicity: premium, clear. Copy cut to one line per section, eyebrow labels removed, section headings centred, hero reduced to headline + one phone. Added a custom icon set (components/showcase/Icon.tsx: 24px, 1.5 stroke, rounded, shown inside map-pin circles). This is an approved exception to the "no icons as illustration" rule; icons must be our own drawings in pin circles, never a stock library, never in cards.
+- 2026-12-11 (fonts): Taylor rejected Archivo + Source Serif 4 as cliche. Replaced with Anybody + Brygada 1918; heading tracking loosened to suit.
+- 2026-12-11 (later): Taylor asked for a better look and feel, pointing at the earlier, more visual site and the story it told. Replaced the cream/serif system, which read as a copy of the Boulder Now product, with Perk City's own night-and-gold identity built from the logo; restored the visual storytelling (street scene, phones, always-on strip) using real captures and labelled illustration instead of the old synthetic stats.
+- 2026-12-11: Local Editorial Showcase direction (Instrument Serif, Source Sans 3, paper/ink/wine). Superseded above; kept in Git history.

@@ -1,104 +1,103 @@
 import Link from "next/link";
 import Image from "next/image";
 import Arrow from "@/components/showcase/Arrow";
+import Icon, { type IconName } from "@/components/showcase/Icon";
 import ContentFlow from "@/components/showcase/ContentFlow";
 import ProductTour from "@/components/showcase/ProductTour";
 import CommunityMap from "@/components/showcase/CommunityMap";
+import LiveMap from "@/components/showcase/LiveMap";
 import InquiryForm from "@/components/showcase/InquiryForm";
 const boulder = "https://www.bouldernow.com";
+const inside: { icon: IconName; label: string; href: string }[] = [
+  { icon: "map", label: "Map", href: "#tour-map" },
+  { icon: "search", label: "Search", href: "#tour-search" },
+  { icon: "events", label: "Events", href: "#tour-events" },
+  { icon: "offer", label: "Deals", href: "#how-it-works" },
+  { icon: "guide", label: "Guides", href: "#tour-guide" },
+  { icon: "profile", label: "Profiles", href: "#tour-business" },
+  { icon: "photo", label: "Photos", href: "#community-photos" },
+];
 export default function Home() {
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className="site-header wrap">
-        <Link className="wordmark" href="/" aria-label="Perk City home">
-          perk<span>.</span>
-          <small>CITY</small>
-        </Link>
-        <nav aria-label="Main navigation">
-          <a href="#how-it-works">The idea</a>
-          <a href="#experience">The experience</a>
-          <a className="nav-contact" href="#pilot-signup">
-            Let’s talk <Arrow diagonal />
-          </a>
-        </nav>
+      <header className="site-header">
+        <div className="wrap">
+          <Link className="wordmark" href="/" aria-label="Perk City home">
+            <Image
+              src="/perk-logo-gold.svg"
+              alt=""
+              width={118}
+              height={30}
+              unoptimized
+            />
+            <span>City</span>
+          </Link>
+          <nav aria-label="Main navigation">
+            <a href="#how-it-works">The idea</a>
+            <a href="#experience">The experience</a>
+            <a className="nav-contact" href="#pilot-signup">
+              Let’s talk <Arrow diagonal />
+            </a>
+          </nav>
+        </div>
       </header>
       <main id="main">
-        <section className="hero wrap" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              The local discovery platform for your community
-            </p>
-            <h1 id="hero-title">
-              Your city,
-              <br />
-              <em>live.</em>
-            </h1>
-            <p className="lede">
-              A living local guide, under your own community’s brand. Perk City
-              turns what businesses already share into places, stories and plans
-              worth discovering.
-            </p>
-            <div className="actions">
-              <a className="button" href="#community-map">
-                Explore the experience <Arrow />
-              </a>
-              <a className="text-link" href="#how-it-works">
-                See how content comes to life <Arrow />
-              </a>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="wrap hero-inner">
+            <div className="hero-copy">
+              <h1 id="hero-title">
+                Your city,
+                <br />
+                <em>live.</em>
+              </h1>
+              <p className="lede">
+                A local guide that fills itself with events and deals. No extra
+                work for your chamber, your city or your businesses.
+              </p>
+              <div className="actions">
+                <a className="button" href="#community-map">
+                  See it live <Arrow />
+                </a>
+                <a className="text-link" href="#how-it-works">
+                  How it works <Arrow />
+                </a>
+              </div>
             </div>
           </div>
-          <div className="hero-art">
-            <figure className="hero-feature">
-              <div className="feature-masthead">
-                <span>
-                  The <em>local edition</em>
-                </span>
-                <small>Your brand. Your community.</small>
-              </div>
-              <a
-                href={`${boulder}/boulder-co`}
-                aria-label="Explore the Boulder Now local guide"
-              >
-                <Image
-                  src="/showcase/boulder-baked.webp"
-                  alt="Freshly baked cookies at Boulder Baked, a Boulder Chamber member"
-                  width={1600}
-                  height={1280}
-                  preload
-                  sizes="(max-width: 760px) 100vw, 55vw"
-                />
-              </a>
-              <figcaption>
-                <span className="eyebrow">Good things happen locally</span>
-                <p>
-                  Your next
-                  <br />
-                  <em>favorite place.</em>
-                </p>
-                <small>Photography: Boulder Baked</small>
-              </figcaption>
-            </figure>
-            <a
-              className="hero-member"
-              href={`${boulder}/boulder-co/business/acf04a99-a7c6-47de-83f8-d5cabb1f79fd`}
-              aria-label="Explore OZO Coffee’s featured business profile"
-            >
-              <Image
-                src="/showcase/business.webp"
-                width={710}
-                height={722}
-                alt="Actual Boulder Now result: OZO Coffee East Pearl, recognized as a Chamber member"
-                unoptimized
-              />
-              <span>
-                A place of their own <Arrow diagonal />
-              </span>
-            </a>
-          </div>
+          <Image
+            className="hero-photo hero-photo-wide"
+            src="/showcase/hero-main-street.webp"
+            alt="A shop owner, a shopper and a chamber representative on a main street at dusk"
+            width={2400}
+            height={1433}
+            sizes="(max-width: 900px) 1px, 70vw"
+            preload
+          />
+          <Image
+            className="hero-photo hero-photo-tall"
+            src="/showcase/hero-main-street-mobile.webp"
+            alt=""
+            width={1400}
+            height={1400}
+            sizes="(max-width: 900px) 100vw, 1px"
+          />
+          <p className="hero-note">Illustrative image.</p>
         </section>
+        <nav className="inside" aria-label="What’s inside">
+          <ul className="wrap">
+            {inside.map((x) => (
+              <li key={x.label}>
+                <a href={x.href}>
+                  <Icon name={x.icon} badge />
+                  {x.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <section
           id="community-map"
           className="map-section wrap"
@@ -106,25 +105,19 @@ export default function Home() {
         >
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Your members, on the map</p>
               <h2 id="map-title">
                 A whole community.
                 <br />
                 <em>Within reach.</em>
               </h2>
             </div>
-            <p>
-              From a neighborhood coffee shop to a trusted local expert. Give
-              people a more useful way to find their next stop.
-            </p>
+            <p>Every member, easy to find.</p>
           </div>
           <CommunityMap />
           <div className="edition-credit">
             <p>
-              <strong>One community, in action.</strong> The examples here come
-              from <a href={boulder}>Boulder Now</a>, presented by the Boulder
-              Chamber. Your edition carries your own name, identity and
-              businesses.
+              Examples from <a href={boulder}>Boulder Now</a>, presented by the
+              Boulder Chamber.
             </p>
             <Image
               src="/showcase/boulder-chamber-logo.png"
@@ -143,9 +136,6 @@ export default function Home() {
           <div className="wrap">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">
-                  The work they’re already doing goes further
-                </p>
                 <h2 id="flow-title">
                   Already posted.
                   <br />
@@ -153,21 +143,49 @@ export default function Home() {
                 </h2>
               </div>
               <p>
-                Scheduled social collection and AI turn useful details into
-                events, updates and offers connected to a real business.
+                Businesses post as usual. Events and deals appear on their own.
               </p>
             </div>
             <ContentFlow />
             <div className="flow-footnote">
               <p>
-                A real Boulder Philharmonic post and saved event from December
-                2026, shown in a simplified layout.
-              </p>
-              <p>
-                Owners stay in control. Generated offers require business
-                confirmation before publication.
+                Real December 2026 posts from four local businesses, simplified.
+                Offers go live only after the owner confirms.
               </p>
             </div>
+          </div>
+        </section>
+        <section className="always-on section" aria-labelledby="always-title">
+          <div className="wrap">
+            <div className="section-heading">
+              <div>
+                <h2 id="always-title">
+                  Set it once.
+                  <br />
+                  <em>It runs itself.</em>
+                </h2>
+              </div>
+              <p>What’s happening across your city, featured automatically.</p>
+            </div>
+            <ul className="auto-points">
+              <li>
+                <Icon name="claim" badge />
+                No extra posting for businesses
+              </li>
+              <li>
+                <Icon name="claim" badge />
+                No uploading for your team
+              </li>
+              <li>
+                <Icon name="claim" badge />
+                No campaign needed
+              </li>
+            </ul>
+            <LiveMap />
+            <p className="year-note">
+              A real map and real places in Vancouver, Washington. The visitor
+              activity is simulated.
+            </p>
           </div>
         </section>
         <section
@@ -177,48 +195,15 @@ export default function Home() {
         >
           <div className="section-heading">
             <div>
-              <p className="eyebrow">A directory with a reason to come back</p>
               <h2 id="experience-title">
                 Less looking.
                 <br />
                 <em>More finding.</em>
               </h2>
             </div>
-            <p>
-              Stories that invite a visit. Search that connects the dots. A
-              calendar that gets people out.
-            </p>
+            <p>Places, events and deals in one place. All real screens.</p>
           </div>
           <ProductTour />
-        </section>
-        <section className="member-story" aria-labelledby="member-title">
-          <div className="member-photo">
-            <Image
-              src="/showcase/mindful-works.jpg"
-              alt="The Mindful Works team holding colorful handmade products in Boulder"
-              width={2000}
-              height={1110}
-              sizes="(max-width: 760px) 100vw, 60vw"
-            />
-            <span>Mindful Works · Boulder, Colorado</span>
-          </div>
-          <div className="member-copy">
-            <p className="eyebrow">A place for the whole membership</p>
-            <h2 id="member-title">
-              The makers.
-              <br />
-              The experts.
-              <br />
-              <em>The everyday essentials.</em>
-            </h2>
-            <p>
-              Consultants, nonprofits and neighborhood favorites all belong. A
-              useful business profile doesn’t depend on a busy social feed.
-            </p>
-            <a className="text-link" href={`${boulder}/boulder-co/find`}>
-              Meet the businesses <Arrow diagonal />
-            </a>
-          </div>
         </section>
         <section
           id="community-photos"
@@ -226,16 +211,25 @@ export default function Home() {
           aria-labelledby="photos-title"
         >
           <div className="photo-copy">
-            <p className="eyebrow">Community, seen through their eyes</p>
             <h2 id="photos-title">
-              Let customers
+              Why locals
               <br />
-              <em>add to the story.</em>
+              <em>love it.</em>
             </h2>
-            <p>
-              Visitors share a photo. The business reviews it. Approved images
-              become part of its own gallery.
-            </p>
+            <ul className="points">
+              <li>
+                <Icon name="events" badge />
+                What’s on, all in one place
+              </li>
+              <li>
+                <Icon name="offer" badge />
+                Deals from places they like
+              </li>
+              <li>
+                <Icon name="photo" badge />
+                Their photos join the story
+              </li>
+            </ul>
             <div className="qrati-credit">
               <span>Photo uploads powered by</span>
               <Image
@@ -255,25 +249,72 @@ export default function Home() {
           </div>
           <figure className="photo-figure">
             <Image
-              src="/showcase/ozo-coffee.webp"
-              alt="The light-filled interior of OZO Coffee in Boulder"
-              width={1800}
-              height={1199}
+              src="/showcase/scene-locals.webp"
+              alt="Two friends laughing over a phone as they walk down a main street at dusk"
+              width={2048}
+              height={1360}
               sizes="(max-width: 760px) 100vw, 60vw"
             />
             <figcaption>
-              <span>OZO Coffee · Business photography</span>
-              <span>
-                Share <Arrow /> Review <Arrow /> Gallery
+              <span>Illustrative image.</span>
+              <span className="steps">
+                <Icon name="share" /> Share <Icon name="review" /> Review{" "}
+                <Icon name="gallery" /> Gallery
               </span>
             </figcaption>
           </figure>
+        </section>
+        <section className="member-story" aria-labelledby="member-title">
+          <div className="member-photo">
+            <Image
+              src="/showcase/scene-chamber.webp"
+              alt="A chamber staff member chatting with a bookshop owner in the shop doorway at dusk"
+              width={2048}
+              height={1360}
+              sizes="(max-width: 760px) 100vw, 60vw"
+            />
+            <span>Illustrative image.</span>
+          </div>
+          <div className="member-copy">
+            <h2 id="member-title">
+              Why chambers
+              <br />
+              <em>love it.</em>
+            </h2>
+            <ul className="points">
+              <li>
+                <Icon name="claim" badge />
+                It runs itself after launch
+              </li>
+              <li>
+                <Icon name="profile" badge />
+                Every member gets a profile
+              </li>
+              <li>
+                <Icon name="search" badge />
+                Relevant members get priority
+              </li>
+            </ul>
+            <a className="text-link" href={`${boulder}/boulder-co/find`}>
+              Meet the businesses <Arrow diagonal />
+            </a>
+          </div>
         </section>
         <section
           id="owners"
           className="owner-section section"
           aria-labelledby="owner-title"
         >
+          <figure className="wrap owner-photo">
+            <Image
+              src="/showcase/scene-owner.webp"
+              alt="A bakery owner handing a paper bag across the counter to a regular, with the main street lit up behind"
+              width={2048}
+              height={1360}
+              sizes="(max-width: 760px) 100vw, 1320px"
+            />
+            <figcaption>Illustrative image.</figcaption>
+          </figure>
           <div className="wrap owner-inner">
             <figure className="owner-demo" id="demo-video">
               <div className="preview-label">
@@ -304,26 +345,25 @@ export default function Home() {
               </figcaption>
             </figure>
             <div>
-              <p className="eyebrow">
-                Optional involvement. Meaningful control.
-              </p>
               <h2 id="owner-title">
-                Their business.
+                Why owners
                 <br />
-                <em>Their space.</em>
+                <em>love it.</em>
               </h2>
-              <p>
-                No new daily posting routine. Owners can claim their profile,
-                keep information current and manage their content when they want
-                to.
-              </p>
-              <p className="owner-promise">
-                No competing paid ads on a business’s own page.
-              </p>
-              <p className="small-copy">
-                Community sponsorships have a place on the homepage and in
-                editorial features.
-              </p>
+              <ul className="points">
+                <li>
+                  <Icon name="share" badge />
+                  Nothing new to post
+                </li>
+                <li>
+                  <Icon name="edit" badge />
+                  Claim it and update anytime
+                </li>
+                <li>
+                  <Icon name="shield" badge />
+                  No competing ads on their page
+                </li>
+              </ul>
               <a className="text-link" href={`${boulder}/members`}>
                 See the member experience <Arrow diagonal />
               </a>
@@ -335,7 +375,6 @@ export default function Home() {
           aria-labelledby="faq-title"
         >
           <div>
-            <p className="eyebrow">A few practical details</p>
             <h2 id="faq-title">
               Built around
               <br />
@@ -343,6 +382,16 @@ export default function Home() {
             </h2>
           </div>
           <div className="faq">
+            <details>
+              <summary>
+                Do we need to run a campaign?<span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                No. Many local sites only come alive during a passport or a
+                crawl. This one is useful every day on its own. Add a campaign
+                when you want to level it up, and it has an audience waiting.
+              </p>
+            </details>
             <details>
               <summary>
                 Is this only for chambers?<span aria-hidden="true">+</span>
@@ -393,18 +442,12 @@ export default function Home() {
         >
           <div className="wrap contact-inner">
             <div>
-              <p className="eyebrow">
-                For chambers, destinations and local communities
-              </p>
               <h2 id="contact-title">
                 Picture this
                 <br />
                 <em>in your community.</em>
               </h2>
-              <p>
-                Let’s walk through the platform and talk about your members,
-                your place and what you’d like to make possible.
-              </p>
+              <p>A short walkthrough, built around your members.</p>
               <a className="contact-email" href="mailto:taylor@perksocial.com">
                 taylor@perksocial.com <Arrow diagonal />
               </a>
@@ -419,15 +462,23 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="wrap site-footer">
-        <Link className="wordmark" href="/">
-          perk<span>.</span>
-          <small>CITY</small>
-        </Link>
-        <p>Your city, live.</p>
-        <a href="mailto:taylor@perksocial.com">
-          Get in touch <Arrow diagonal />
-        </a>
+      <footer className="site-footer">
+        <div className="wrap">
+          <Link className="wordmark" href="/" aria-label="Perk City home">
+            <Image
+              src="/perk-logo-gold.svg"
+              alt=""
+              width={102}
+              height={26}
+              unoptimized
+            />
+            <span>City</span>
+          </Link>
+          <p>Your city, live.</p>
+          <a href="mailto:taylor@perksocial.com">
+            Get in touch <Arrow diagonal />
+          </a>
+        </div>
       </footer>
     </>
   );

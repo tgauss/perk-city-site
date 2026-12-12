@@ -2104,3 +2104,33 @@ summary:focus-visible,
   color: var(--on-dark-muted);
   font: 500 15px/1.4 var(--ui);
 }
+
+/* Owner photograph above the portal walkthrough */
+.owner-photo {
+  margin: 0 auto 72px;
+}
+.owner-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 16px;
+}
+.owner-photo figcaption {
+  padding-top: 12px;
+  color: var(--muted);
+  font: 500 12px var(--ui);
+}
+.member-photo img {
+  object-position: 30% 50%;
+}
+@media (max-width: 760px) {
+  .owner-photo {
+    margin-bottom: 40px;
+  }
+  .owner-photo img {
+    aspect-ratio: 4 / 3;
+  }
+}

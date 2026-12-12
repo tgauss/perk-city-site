@@ -249,14 +249,14 @@ export default function Home() {
           </div>
           <figure className="photo-figure">
             <Image
-              src="/showcase/ozo-coffee.webp"
-              alt="The light-filled interior of OZO Coffee in Boulder"
-              width={1800}
-              height={1199}
+              src="/showcase/scene-locals.webp"
+              alt="Two friends laughing over a phone as they walk down a main street at dusk"
+              width={2048}
+              height={1360}
               sizes="(max-width: 760px) 100vw, 60vw"
             />
             <figcaption>
-              <span>OZO Coffee · Business photography</span>
+              <span>Illustrative image.</span>
               <span className="steps">
                 <Icon name="share" /> Share <Icon name="review" /> Review{" "}
                 <Icon name="gallery" /> Gallery
@@ -267,13 +267,13 @@ export default function Home() {
         <section className="member-story" aria-labelledby="member-title">
           <div className="member-photo">
             <Image
-              src="/showcase/mindful-works.jpg"
-              alt="The Mindful Works team holding colorful handmade products in Boulder"
-              width={2000}
-              height={1110}
+              src="/showcase/scene-chamber.webp"
+              alt="A chamber staff member chatting with a bookshop owner in the shop doorway at dusk"
+              width={2048}
+              height={1360}
               sizes="(max-width: 760px) 100vw, 60vw"
             />
-            <span>Mindful Works · Boulder, Colorado</span>
+            <span>Illustrative image.</span>
           </div>
           <div className="member-copy">
             <h2 id="member-title">
@@ -305,6 +305,16 @@ export default function Home() {
           className="owner-section section"
           aria-labelledby="owner-title"
         >
+          <figure className="wrap owner-photo">
+            <Image
+              src="/showcase/scene-owner.webp"
+              alt="A bakery owner handing a paper bag across the counter to a regular, with the main street lit up behind"
+              width={2048}
+              height={1360}
+              sizes="(max-width: 760px) 100vw, 1320px"
+            />
+            <figcaption>Illustrative image.</figcaption>
+          </figure>
           <div className="wrap owner-inner">
             <figure className="owner-demo" id="demo-video">
               <div className="preview-label">

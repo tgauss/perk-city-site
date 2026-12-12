@@ -9,6 +9,7 @@
 - Messaging now leads with automatic, no-extra-work upkeep ("Set it once. It runs itself."); campaigns are an optional level-up.
 - Deals drafted from social posts are now part of the story: a real gift-card sale post in the rotating sequence, shown as a coupon, plus a Deals entry in the icon row.
 - Three audience sections in a row: why locals, chambers and owners love it, each with three icon points.
+- Three generated, labelled street-scene illustrations for the locals, chambers and owners sections.
 - Hero: illustrated main street that lights up once, a phone holding the real Boulder Now front page and three real listings.
 - Product tour is now five actual phone screens (map, search, calendar, guide, business page) captured from the live edition.
 - New "Campaigns end. The guide stays on." section with a labelled schematic; post-to-event sequence highlights the phrases it reads and dims stages not yet reached.
